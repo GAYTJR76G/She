@@ -1,0 +1,342 @@
+import React from "react";
+import { CalendarDays } from "lucide-react";
+
+const roles = ["Mother", "Wife", "Working woman", "Immigrant", "Patient", "Subject of desire…"];
+
+const films = [
+  {
+    day: "Day 1",
+    theme: "Women and Urban Survival",
+    focus: "The Mother / The Fallen Woman",
+    title: "The Goddess",
+    year: "1934",
+    director: "Wu Yonggang",
+    region: "China",
+    rating: "Douban Rating: 9.1",
+    poster: "/assets/goddess.jpg",
+    time: "14 June 2026 ｜19:00",
+    hall: "The 444 Cinema, Hall 1",
+    event: "Post-Screening Discussion",
+    eventTitle: "Motherhood, Poverty and Female Survival in Early Chinese Cinema",
+    synopsis:
+      "Set in 1930s Shanghai, The Goddess follows a poor woman who turns to sex work in order to support her son’s education. Trapped between motherhood, poverty, urban modernity and moral stigma, she struggles to protect both her child and her remaining dignity.",
+    note:
+      "The film is not only an important work in early Chinese cinema, but also a powerful representation of women’s intersectional struggles within modern urban society. Here, the female body becomes both a tool for survival and a site upon which social pressure is imposed."
+  },
+  {
+    day: "Day 2",
+    theme: "Entering the Institution",
+    focus: "The Professional / The Wife / The Mother",
+    title: "On the Basis of Sex",
+    year: "2018",
+    director: "Mimi Leder",
+    region: "United States",
+    rating: "Douban Rating: 7.9",
+    poster: "/assets/on-the-basis-of-sex.jpg",
+    time: "15 June 2026 ｜18:30",
+    hall: "The 444 Cinema, Hall 1",
+    event: "Audience Reflection Wall",
+    eventTitle: "What does society still expect women to prove?",
+    synopsis:
+      "On the Basis of Sex follows Ruth Bader Ginsburg as she attempts to establish herself within the American legal system. However, even after entering institutional spaces supposedly built upon logic and justice, she is still repeatedly forced to prove whether women deserve to be recognised as rational subjects.",
+    note:
+      "The film is not simply about women entering public spaces. It also examines how institutions continue shaping female identity through gender expectations. Professional achievement alone does not eliminate sexism, while the roles of wife, mother and professional continue to pull women in different directions."
+  },
+  {
+    day: "Day 3",
+    theme: "The Modern Female Body",
+    focus: "The Independent Woman / The Patient / The Desiring Body",
+    title: "Send Me to the Clouds",
+    year: "2019",
+    director: "Teng Congcong",
+    region: "China",
+    rating: "Douban Rating: 7.0",
+    poster: "/assets/send-me-to-the-clouds.jpg",
+    time: "16 June 2026 ｜18:30",
+    hall: "The 444 Cinema, Hall 2",
+    event: "Open Conversation",
+    eventTitle: "Desire, Illness and Emotional Labour in Contemporary Chinese Womanhood",
+    synopsis:
+      "Sheng Nan is independent, educated and self-aware. She appears to possess everything associated with the image of the modern woman: employment, intelligence and personal freedom. Yet illness, financial pressure, family responsibility, emotional relationships and bodily anxiety constantly pull her back into reality.",
+    note:
+      "Rather than presenting female independence as a perfect liberation narrative, Send Me to the Clouds asks why choice itself can remain difficult even after women seemingly gain freedom."
+  },
+  {
+    day: "Day 4",
+    theme: "Fragmented Selves Across Worlds",
+    focus: "The Immigrant Mother / The Failed Self / The Multiverse Woman",
+    title: "Everything Everywhere All at Once",
+    year: "2022",
+    director: "Daniel Kwan & Daniel Scheinert",
+    region: "United States",
+    rating: "Douban Rating: 7.6",
+    poster: "/assets/everything-everywhere.jpg",
+    time: "17 June 2026 ｜19:00",
+    hall: "The 444 Cinema, Hall 1",
+    event: "Late Night Conversation",
+    eventTitle: "Migration, Identity and the Pressure of Becoming Everything at Once",
+    synopsis:
+      "Evelyn is a Chinese American immigrant woman living in the United States. She runs a laundromat with her husband, struggles with a collapsing marriage, cares for her ageing father and experiences increasing tension with her daughter, all while dealing with overwhelming tax problems. During a visit to the tax office, she suddenly discovers the ability to connect with countless alternate versions of herself: a martial arts star, a chef, a singer, a failure, a mother and a hero. Each universe reflects another possible version of the life she could have lived.",
+    note:
+      "In this film, the multiverse is more than a science fiction device. It becomes a visualisation of Evelyn’s fragmented self, torn apart by motherhood, migration, labour, marriage and intergenerational expectations."
+  },
+  {
+    day: "Day 5 — Special Closing Screening",
+    theme: "Re-reading Masculine Historical Narratives",
+    focus: "The Wife / The Lover / The Silenced Woman",
+    title: "Oppenheimer",
+    year: "2023",
+    director: "Christopher Nolan",
+    region: "United States",
+    rating: "Douban Rating: 8.8",
+    poster: "/assets/oppenheimer.jpg",
+    time: "18 June 2026 ｜18:30",
+    hall: "The 444 Cinema, Grand Hall",
+    event: "Closing Reflection & Audience Discussion",
+    eventTitle: "Where Do Women Exist in Historical Epics?",
+    synopsis:
+      "Oppenheimer tells the story of J. Robert Oppenheimer, often referred to as the father of the atomic bomb, focusing on his role in the Manhattan Project and his struggles with scientific achievement, political persecution, moral conflict and wartime responsibility.",
+    note:
+      "The film is not explicitly about women. Precisely because of this, it becomes one of the festival’s most important closing screenings. Through narratives of male genius, national history and wartime ethics, female characters are frequently positioned as wives, lovers, emotional outlets, moral mirrors or political risks. They are not entirely absent. Yet their presence often serves the construction of male subjectivity. This special screening invites audiences to reconsider a critical question: when mainstream history is written through male-centred narratives, where do women exist within those stories?"
+  }
+];
+
+const type = {
+  large: "type-large tracking-[-0.04em]",
+  mid: "type-mid tracking-[-0.02em]",
+  small: "type-small"
+};
+
+function Label({ children, dark = false }) {
+  return (
+    <div className="flex items-center gap-4">
+      <p className={`${type.small} ${dark ? "text-white/55" : "text-stone-500"}`}>{children}</p>
+      <div className={`h-px w-16 ${dark ? "bg-white/20" : "bg-stone-300"}`} />
+    </div>
+  );
+}
+
+function Section({ label, title, children, dark = false, smallTitle = false }) {
+  return (
+    <section className={dark ? "relative overflow-hidden bg-stone-950 text-white" : "relative overflow-hidden bg-[#f6f0e8] text-stone-950"}>
+      {!dark && (
+        <div className="pointer-events-none absolute inset-0 opacity-[0.16] bg-[radial-gradient(circle_at_12%_18%,rgba(120,113,108,0.10),transparent_22%),radial-gradient(circle_at_90%_80%,rgba(120,113,108,0.08),transparent_24%)]" />
+      )}
+      <div className="pointer-events-none absolute left-8 top-8 h-10 w-10 rounded-tl-2xl border-l border-t border-stone-300/55" />
+      <div className="pointer-events-none absolute bottom-8 right-8 h-10 w-10 rounded-br-2xl border-b border-r border-stone-300/55" />
+      <div className="relative mx-auto max-w-6xl px-10 py-8">
+        {label && (
+          <div className="mb-4">
+            <Label dark={dark}>{label}</Label>
+          </div>
+        )}
+        {title && <h2 className={`${smallTitle ? type.mid : type.large} mb-6 whitespace-nowrap`}>{title}</h2>}
+        <div className={`${type.small} max-w-5xl space-y-4 text-justify ${dark ? "text-white/72" : "text-stone-700"}`}>
+          {children}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function PosterBlock({ film }) {
+  return (
+    <div className="max-w-[310px]">
+      <div className={`${type.small} mb-3 text-stone-600 text-justify`}>
+        <p><em>{film.title} ({film.year})</em></p>
+        <p>{film.director} / {film.region}</p>
+      </div>
+      <div className="relative aspect-[3/4] overflow-hidden rounded-[1.3rem] border border-stone-300 bg-stone-950 shadow-lg shadow-stone-950/5">
+        <img
+          src={film.poster}
+          alt={`${film.title} poster`}
+          className="absolute inset-0 h-full w-full object-cover opacity-90"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,0.06),rgba(0,0,0,0.12)_48%,rgba(0,0,0,0.78))]" />
+        <div className="absolute inset-0 opacity-[0.10] bg-[repeating-linear-gradient(90deg,transparent_0px,transparent_16px,rgba(255,255,255,0.08)_17px),repeating-linear-gradient(0deg,transparent_0px,transparent_22px,rgba(255,255,255,0.04)_23px)]" />
+        <div className="absolute left-5 top-5 h-12 w-12 rounded-tl-2xl border-l border-t border-white/25" />
+        <div className="absolute bottom-5 right-5 h-12 w-12 rounded-br-2xl border-b border-r border-white/25" />
+        <div className="absolute bottom-6 left-6 right-6 text-white drop-shadow">
+          <p className={`${type.mid} italic`}>{film.title}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function FilmDay({ film }) {
+  return (
+    <article className="border-t border-stone-300 py-8 last:pb-0">
+      <div className="grid gap-7 lg:grid-cols-[0.78fr_0.82fr_1.15fr]">
+        <div>
+          <div className={`${type.mid} space-y-2 text-stone-950`}>
+            <p>{film.day}</p>
+            <p>{film.theme}</p>
+          </div>
+          <div className={`${type.small} mt-6 space-y-3 text-stone-700 text-justify`}>
+            <p>Role Focus</p>
+            <p>{film.focus}</p>
+          </div>
+        </div>
+
+        <PosterBlock film={film} />
+
+        <div className="flex flex-col gap-5">
+          <div className={`${type.small} space-y-4 text-stone-700 text-justify`}>
+            <p>{film.synopsis}</p>
+            <p>{film.note}</p>
+          </div>
+
+          <div className={`${type.small} space-y-4 text-stone-800 text-justify`}>
+            <div className="flex gap-4">
+              <CalendarDays className="mt-2 h-5 w-5 shrink-0" />
+              <div>
+                <p>{film.time}</p>
+                <p className="text-stone-600">{film.hall}</p>
+              </div>
+            </div>
+
+            <div className="rounded-[1rem] border border-stone-300 bg-white/35 p-5 shadow-sm shadow-stone-900/5">
+              <p className={`${type.small} text-stone-500`}>{film.event}</p>
+              <p className={`${type.small} mt-2 text-stone-700`}>{film.eventTitle}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+export default function FilmFestivalWebsite() {
+  return (
+    <main className="relative min-h-screen overflow-hidden bg-[#f6f0e8] text-stone-950 selection:bg-stone-950 selection:text-white">
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap');
+        .type-large { font-size: 56px; line-height: 1; font-family: "Cormorant Garamond", Georgia, serif; }
+        .type-mid { font-size: 30px; line-height: 1.18; font-family: "Cormorant Garamond", Georgia, serif; }
+        .type-small { font-size: 20px; line-height: 1.62; font-family: "Source Serif 4", Georgia, serif; letter-spacing: 0.005em; }
+        .bg-classical-paper {
+          background:
+            linear-gradient(115deg, rgba(255,255,255,0.32), transparent 34%),
+            radial-gradient(circle at 18% 12%, rgba(120, 92, 64, 0.12), transparent 28%),
+            radial-gradient(circle at 82% 78%, rgba(95, 73, 55, 0.10), transparent 30%),
+            #f6f0e8;
+        }
+        .classical-ornament {
+          opacity: 0.115;
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%2378716c' stroke-width='1.1' opacity='0.82'%3E%3Cpath d='M90 24 C106 44 106 64 90 84 C74 64 74 44 90 24Z'/%3E%3Cpath d='M90 156 C74 136 74 116 90 96 C106 116 106 136 90 156Z'/%3E%3Cpath d='M24 90 C44 74 64 74 84 90 C64 106 44 106 24 90Z'/%3E%3Cpath d='M156 90 C136 106 116 106 96 90 C116 74 136 74 156 90Z'/%3E%3Ccircle cx='90' cy='90' r='10'/%3E%3Cpath d='M36 36 Q90 58 144 36 M36 144 Q90 122 144 144 M36 36 Q58 90 36 144 M144 36 Q122 90 144 144' opacity='0.55'/%3E%3C/g%3E%3C/svg%3E");
+          background-size: 180px 180px;
+        }
+        .classical-vignette {
+          opacity: 0.45;
+          background:
+            radial-gradient(circle at center, transparent 42%, rgba(92, 68, 44, 0.08) 100%),
+            linear-gradient(to bottom, rgba(255,255,255,0.16), transparent 18%, transparent 82%, rgba(95, 72, 48, 0.08));
+        }
+        section, footer { position: relative; z-index: 1; }
+        .citation-small { font-size: 14px; line-height: 1.45; font-family: "Source Serif 4", Georgia, serif; }
+      `}</style>
+
+      <div className="pointer-events-none fixed inset-0 z-0 bg-classical-paper" />
+      <div className="pointer-events-none fixed inset-0 z-0 classical-ornament" />
+      <div className="pointer-events-none fixed inset-0 z-0 classical-vignette" />
+
+      <section className="relative z-10 mx-auto max-w-6xl px-10 pb-8 pt-20">
+        <div className="pointer-events-none absolute right-12 top-16 h-24 w-24 rounded-tr-[2rem] border-r border-t border-stone-300/70" />
+        <div className="pointer-events-none absolute left-8 bottom-6 h-20 w-20 rounded-bl-[2rem] border-b border-l border-stone-300/70" />
+        <h1 className={`${type.large} whitespace-nowrap text-stone-950`}>The Roles She Had to Play</h1>
+        <div className={`${type.mid} mt-5 space-y-1 text-stone-950`}>
+          <p className="whitespace-nowrap">Split Selves: Women Between Worlds</p>
+          <p className="whitespace-nowrap">Five films. Five historical moments. Countless fractured selves.</p>
+        </div>
+
+        <div className={`${type.small} mt-10 max-w-5xl space-y-6 text-stone-950 text-justify italic`}>
+          <p>How many roles must a woman play before she is truly seen?</p>
+
+          <div className="space-y-1">
+            {roles.map((role) => (
+              <p key={role}>{role}</p>
+            ))}
+          </div>
+
+          <div className="space-y-2 text-stone-700">
+            <p>These labels and roles run through every woman’s life in various combinations.</p>
+            <p>Some accompany them and coexist with them.</p>
+            <p>Others, however, constantly drain them, even gradually supplanting their true selves.</p>
+          </div>
+        </div>
+      </section>
+
+      <Section label="Curatorial Statement">
+        <p>A transnational film festival exploring how women are shaped, fragmented and reimagined across Chinese, Hollywood and Chinese American cinema.</p>
+        <p>The Roles She Had to Play is a film festival centred on intersectional female struggles and self-alienation. Through five films from Chinese, Hollywood and Chinese American cinema, the festival revisits how women are shaped, divided, named and reinterpreted within social structures across different historical moments.</p>
+        <p>From the impoverished mother in 1930s Shanghai, to the professional woman entering the American legal system; from the anxieties surrounding the modern female body in contemporary China, to immigrant women fragmented across multiple identities; and finally to women positioned within male-centred historical narratives — these films are not only about female oppression.</p>
+        <p>They ask a deeper question: when women are constantly required to become someone else, how can they continue becoming themselves?</p>
+      </Section>
+
+      <Section label="Core Concept" title="Intersectionality" smallTitle>
+        <p>Based on the concept of intersectionality proposed by Collins and Bilge, this festival explores how women are simultaneously shaped by multiple social structures.</p>
+        <p>Female struggles are never produced by gender alone. Class, family, labour, illness, marriage, race, migration, morality and cultural expectations often overlap with one another, influencing how women understand themselves, perform social roles and negotiate survival.</p>
+        <p>Women across different nations and historical periods may face different forms of pressure. But they were all once told: they had to first assume a certain role before they were allowed to simply be themselves.</p>
+        <p className="citation-small mt-6 text-right text-stone-500/70">Collins, P. H., &amp; Bilge, S. (2020). <em>Intersectionality</em>. John Wiley &amp; Sons.</p>
+      </Section>
+
+      <section className="relative z-10 overflow-hidden border-y border-stone-300 bg-stone-950 text-white">
+        <div className="pointer-events-none absolute inset-0 opacity-[0.06] bg-[repeating-linear-gradient(90deg,transparent_0px,transparent_30px,rgba(255,255,255,0.4)_31px)]" />
+        <div className="relative mx-auto max-w-6xl px-10 py-10">
+          <div className="mb-4"><Label dark>Festival Trailer</Label></div>
+          <h2 className={`${type.large} mb-6 whitespace-nowrap`}>Split Selves on Screen</h2>
+          <div className="aspect-video overflow-hidden rounded-[1.2rem] border border-white/15 bg-black">
+            <video
+              src="/assets/festival-trailer.mp4"
+              controls
+              preload="metadata"
+              className="h-full w-full object-cover"
+            >
+              Your browser does not support the video tag.
+            </video>
+          </div>
+        </div>
+      </section>
+
+      <section className="relative z-10 mx-auto max-w-7xl px-10 pt-10 pb-2">
+        <h2 className={`${type.large} mb-8 whitespace-nowrap`}>Agenda and Film</h2>
+        {films.map((film) => (
+          <FilmDay key={film.title} film={film} />
+        ))}
+      </section>
+
+      <Section label="Festival Information">
+        <p>14 June – 18 June 2026 / The 444 Cinema, Nanning</p>
+        <div className="pt-3">
+          <p>Special Events</p>
+          <div className="mt-2 space-y-2 text-stone-700">
+            <p>Post-screening discussion</p>
+            <p>Audience reflection wall</p>
+            <p>Late-night special screening and open discussion for Oppenheimer</p>
+          </div>
+        </div>
+      </Section>
+
+      <Section title="Audience Invitation" smallTitle>
+        <p>We warmly invite university students and young adult viewers interested in gender, identity, women’s experiences, and cross-cultural cinema. The festival is especially suitable for Film Studies students, feminist film audiences, Chinese and Hollywood cinema enthusiasts, and anyone who wants to reflect on how women move between different social roles.</p>
+        <p>We invite audiences not only to watch these women, but also to reconsider the social roles through which women continue to be seen, judged and remembered.</p>
+      </Section>
+
+      <Section title="What We Want to Say" dark smallTitle>
+        <p>This festival does not attempt to provide a single correct answer to what it means to become a woman. Not all women must be fearless. Not all women are able to escape social structures. Not everyone must become a perfectly liberated female figure.</p>
+        <p>Some resist. Some compromise. Some simply try their best to survive. And none of these realities make them failures.</p>
+        <p>From China to the United States, from the 1930s to the present day, female struggles have never fully disappeared. What changes over time is the way women continue to be fragmented.</p>
+        <p>Therefore, this festival not only invites audiences to compare female experiences across different nations and historical periods, but also encourages viewers to reconsider how women are socially constructed and how they attempt to understand themselves within these fractures.</p>
+        <p>Because sometimes, seeing the problem itself is already part of change.</p>
+      </Section>
+
+      <footer className="relative z-10 bg-[#f6f0e8] px-10 py-8 text-stone-500">
+        <div className="mx-auto max-w-6xl border-t border-stone-300 pt-6">
+          <p className={`${type.mid} mb-4 text-stone-950`}>Academic Disclaimer</p>
+          <p className={`${type.small} text-stone-600 text-justify`}>This website is a student film festival project created for academic purposes only as part of the module Hollywood and Chinese Cinema. All referenced films, posters and promotional materials remain the property of their respective copyright holders.</p>
+        </div>
+      </footer>
+    </main>
+  );
+}
